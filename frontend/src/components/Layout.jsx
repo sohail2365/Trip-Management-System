@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { clearToken } from '../api/client';
 
 const navItems = [
   { to: '/', label: 'Dashboard', icon: '📊' },
@@ -24,6 +25,11 @@ export default function Layout() {
   useEffect(() => {
     setIsMobileMenuOpen(false);
   }, [location.pathname]);
+
+  function handleLogout() {
+    clearToken();
+    window.location.href = '/login';
+  }
 
   return (
     <div className="flex min-h-screen bg-surface-bg">
@@ -75,8 +81,18 @@ export default function Layout() {
           ))}
         </nav>
 
-        <div className="p-4 text-xs text-sidebar-text opacity-60 border-t border-sidebar-border">
-          v1.0 • © TMS
+        {/* Footer: Logout + version */}
+        <div className="p-3 border-t border-sidebar-border space-y-1">
+          <button
+            onClick={handleLogout}
+            className="w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm text-sidebar-text hover:bg-sidebar-hover/60 hover:text-sidebar-text-active transition"
+          >
+            <span>🚪</span>
+            <span>Logout</span>
+          </button>
+          <div className="px-4 pt-1 text-xs text-sidebar-text opacity-60">
+            v1.0 • © TMS
+          </div>
         </div>
       </aside>
 
