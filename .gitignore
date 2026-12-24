@@ -26,3 +26,9 @@ Thumbs.db
 .vscode/
 .idea/
 *.code-workspace
+
+# Secrets & backups — kabhi commit nahi
+.env.migrate
+.env.*.local
+backup_*.json
+*.sql

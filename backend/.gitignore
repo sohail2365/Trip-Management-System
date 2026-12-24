@@ -4,3 +4,6 @@ venv/
 tms.db
 __pycache__/
 *.pyc
+.env.migrate
+backup_*.json
+*.sql

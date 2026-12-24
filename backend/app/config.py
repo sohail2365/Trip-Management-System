@@ -4,7 +4,12 @@ class Settings(BaseSettings):
     DATABASE_URL: str
     JWT_SECRET: str = "change-me-in-production"
     APP_NAME: str = "TMS Backend"
-    DEV_MODE: bool = True  # testing ke waqt True, production mein False
+    
+    # Superadmin — comma-separated emails, inko tenant_id=None allow
+    SUPERADMIN_EMAILS: str = ""
+    
+    # Allow public self-registration of new tenants
+    ALLOW_SIGNUP: bool = True
 
     model_config = SettingsConfigDict(
         env_file=".env",

@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime
 from typing import Annotated
 from pydantic import BaseModel, EmailStr, Field, ConfigDict, BeforeValidator
 
@@ -36,10 +36,15 @@ NullableTitleStr = Annotated[str | None, BeforeValidator(_nullable_title)]
 # ═══════════ USER / AUTH ═══════════
 
 class UserRegister(BaseModel):
+    """New tenant + admin user create karta hai."""
     name: TitleStr = Field(min_length=2, max_length=100)
     email: EmailStr
     password: str = Field(min_length=6, max_length=100)
-    role: str = "admin"
+    company_name: str = Field(min_length=2, max_length=150)
+    tenant_slug: str = Field(
+        min_length=2, max_length=50,
+        pattern="^[a-z0-9][a-z0-9-]*[a-z0-9]$",
+    )
 
 
 class UserLogin(BaseModel):
@@ -50,6 +55,7 @@ class UserLogin(BaseModel):
 class UserOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
+    tenant_id: int | None
     name: str
     email: str
     role: str
@@ -59,6 +65,28 @@ class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
 
+
+# ═══════════ TENANT / ADMIN ═══════════
+
+class TenantCreate(BaseModel):
+    slug: str = Field(min_length=2, max_length=50, pattern="^[a-z0-9][a-z0-9-]*[a-z0-9]$")
+    name: str = Field(min_length=2, max_length=150)
+    admin_name: TitleStr = Field(min_length=2, max_length=100)
+    admin_email: EmailStr
+    admin_password: str = Field(min_length=6, max_length=100)
+
+
+class TenantOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    slug: str
+    name: str
+    status: str
+    created_at: datetime
+
+
+class TenantStatusUpdate(BaseModel):
+    status: str = Field(pattern="^(active|suspended)$")
 
 # ═══════════ CLIENT ═══════════
 

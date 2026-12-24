@@ -3,20 +3,21 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.routers import (
     auth, clients, fuel, vehicles, drivers, conductors,
     trips, dashboard, settings, receipts, maintenance, reports,
-    staff_payments, routes,
+    staff_payments, routes, admin,
 )
 
 app = FastAPI(title="TMS Backend")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"], # Sab allow kar dein kyunki same domain hai
-    allow_credentials=False, 
+    allow_origins=["*"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 app.include_router(auth.router, prefix="/api")
+app.include_router(admin.router, prefix="/api")   # ← NEW
 app.include_router(clients.router, prefix="/api")
 app.include_router(fuel.router, prefix="/api")
 app.include_router(vehicles.router, prefix="/api")
@@ -30,6 +31,7 @@ app.include_router(maintenance.router, prefix="/api")
 app.include_router(reports.router, prefix="/api")
 app.include_router(staff_payments.router, prefix="/api")
 app.include_router(routes.router, prefix="/api")
+
 
 @app.get("/api/health")
 def health():
