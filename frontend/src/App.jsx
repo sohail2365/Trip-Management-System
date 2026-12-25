@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { isLoggedIn } from './api/client';
 import Layout from './components/Layout';
 import Login from './pages/Login';
+import Signup from './pages/Signup';
 import Dashboard from './pages/Dashboard';
 import Fuel from './pages/Fuel';
 import Trips from './pages/Trips';
@@ -20,9 +21,7 @@ import StaffDetail from './pages/StaffDetail';
 import VehicleDetail from './pages/VehicleDetail';
 
 function ProtectedRoute({ children }) {
-  if (!isLoggedIn()) {
-    return <Navigate to="/login" replace />;
-  }
+  if (!isLoggedIn()) return <Navigate to="/login" replace />;
   return children;
 }
 
@@ -31,6 +30,7 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
 
         <Route
           element={

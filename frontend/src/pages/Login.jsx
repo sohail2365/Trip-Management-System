@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import api, { setToken } from '../api/client';
 
 export default function Login() {
@@ -7,7 +7,6 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const navigate = useNavigate();
 
   async function onSubmit(e) {
     e.preventDefault();
@@ -16,11 +15,9 @@ export default function Login() {
     try {
       const res = await api.post('/auth/login', { email, password });
       setToken(res.data.access_token);
-      // Full reload — taake har page fresh token ke saath load ho
       window.location.href = '/';
     } catch (err) {
-      const detail = err.response?.data?.detail || 'Login failed';
-      setError(detail);
+      setError(err.response?.data?.detail || 'Login failed');
     } finally {
       setLoading(false);
     }
@@ -44,7 +41,6 @@ export default function Login() {
               className="w-full px-3 py-2 rounded-lg border border-surface-border bg-surface text-content"
             />
           </div>
-
           <div>
             <label className="block text-sm text-content-secondary mb-1">Password</label>
             <input
@@ -55,13 +51,11 @@ export default function Login() {
               className="w-full px-3 py-2 rounded-lg border border-surface-border bg-surface text-content"
             />
           </div>
-
           {error && (
             <div className="text-sm text-danger bg-danger/10 border border-danger/20 rounded-lg px-3 py-2">
               {error}
             </div>
           )}
-
           <button
             type="submit"
             disabled={loading}
@@ -70,6 +64,13 @@ export default function Login() {
             {loading ? 'Logging in...' : 'Login'}
           </button>
         </form>
+
+        <p className="text-center text-sm text-content-muted mt-4">
+          Account nahi hai?{' '}
+          <Link to="/signup" className="text-brand font-medium">
+            Sign up
+          </Link>
+        </p>
       </div>
     </div>
   );
