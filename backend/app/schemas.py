@@ -39,6 +39,7 @@ class UserRegister(BaseModel):
     """New tenant + admin user create karta hai."""
     name: TitleStr = Field(min_length=2, max_length=100)
     email: EmailStr
+    phone: str = Field(min_length=7, max_length=20)
     password: str = Field(min_length=6, max_length=100)
     company_name: str = Field(min_length=2, max_length=150)
     tenant_slug: str = Field(
@@ -58,6 +59,7 @@ class UserOut(BaseModel):
     tenant_id: int | None
     name: str
     email: str
+    phone: str | None 
     role: str
 
 

@@ -32,6 +32,7 @@ class User(Base, TenantMixin):
     )  # nullable only for superadmin (tenant_id=None)
     name: Mapped[str] = mapped_column(String(100))
     email: Mapped[str] = mapped_column(String(150), index=True)
+    phone: Mapped[str | None] = mapped_column(String(20), nullable=True)
     password: Mapped[str] = mapped_column(String(255))
     role: Mapped[str] = mapped_column(String(20), default="admin")  # admin | staff | superadmin
 

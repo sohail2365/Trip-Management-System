@@ -182,6 +182,8 @@ MIGRATIONS = [
     "ALTER TABLE staff_payments ADD COLUMN IF NOT EXISTS trip_id INTEGER REFERENCES trips(id) ON DELETE CASCADE",
     "ALTER TABLE staff_payments ADD COLUMN IF NOT EXISTS source VARCHAR(20) DEFAULT 'manual'",
     "CREATE INDEX IF NOT EXISTS ix_staff_payments_trip_id ON staff_payments(trip_id)",
+    # User: phone
+    "ALTER TABLE users ADD COLUMN IF NOT EXISTS phone VARCHAR(20)",
 ]
 
 

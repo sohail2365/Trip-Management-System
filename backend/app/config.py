@@ -1,20 +1,21 @@
+from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+ROOT_ENV = Path(__file__).resolve().parent.parent.parent / ".env"
+
 
 class Settings(BaseSettings):
     DATABASE_URL: str
     JWT_SECRET: str = "change-me-in-production"
     APP_NAME: str = "TMS Backend"
-    
-    # Superadmin — comma-separated emails, inko tenant_id=None allow
     SUPERADMIN_EMAILS: str = ""
-    
-    # Allow public self-registration of new tenants
     ALLOW_SIGNUP: bool = True
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=str(ROOT_ENV),
         env_file_encoding="utf-8",
         extra="ignore",
     )
+
 
 settings = Settings()
