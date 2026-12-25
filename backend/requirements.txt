@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+asyncpg
+aiosqlite
+pydantic
+pydantic-settings
+passlib[bcrypt]
+python-jose[cryptography]
+pydantic[email]
+bcrypt==4.0.1
+beautifulsoup4
+httpx
+greenlet

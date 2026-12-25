@@ -1,12 +1,11 @@
 {
   "services": {
     "frontend": {
-      "root": "frontend",
-      "entrypoint": "package.json"
+      "root": "frontend"
     },
     "backend": {
       "root": "backend",
-      "entrypoint": "app/main.py"
+      "entrypoint": "app.main:app"
     }
   },
   "rewrites": [
