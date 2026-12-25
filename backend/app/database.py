@@ -65,15 +65,6 @@ class TenantMixin:
 
 @event.listens_for(Session, "do_orm_execute")
 def _add_tenant_filter(execute_state):
-    """
-    Every ORM SELECT automatically gets `WHERE tenant_id = current_tenant`
-    for any model that inherits TenantMixin.
-
-    Skipped if:
-      - Not a SELECT (inserts/updates handled differently)
-      - Column/relationship lazy load (parent already filtered)
-      - No tenant context (superadmin, background scheduler)
-    """
     if (
         execute_state.is_select
         and not execute_state.is_column_load
@@ -84,7 +75,7 @@ def _add_tenant_filter(execute_state):
             execute_state.statement = execute_state.statement.options(
                 with_loader_criteria(
                     TenantMixin,
-                    lambda cls: cls.tenant_id == tenant_id,
+                    lambda cls: getattr(cls, "tenant_id", None) == tenant_id,
                     include_aliases=True,
                 )
             )
